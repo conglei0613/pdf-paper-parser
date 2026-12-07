@@ -1,4 +1,4 @@
-# 文献提取 Skill · pdf-paper-parser
+# pdf-paper-parser
 
 一个可直接装载的 Agent Skill：把科研 PDF 还原成**能直接读的正文 + 能逐句核对的证据**，
 而不是一段"看起来像全文"的文本。
