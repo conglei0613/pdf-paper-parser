@@ -1,0 +1,27 @@
+# 运行产物
+out/
+results/
+trace/
+_pages/
+_runs/
+figures/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时
+*.log
+*.tmp
+~$*

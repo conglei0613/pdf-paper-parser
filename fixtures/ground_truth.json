@@ -1,0 +1,367 @@
+{
+ "fixtures": [
+  {
+   "name": "fx_two_column",
+   "pages": 2,
+   "expected_order": [
+    {
+     "type": "furniture",
+     "text": "Journal of Layout-Aware Parsing 12 (2026) 1-9"
+    },
+    {
+     "type": "furniture",
+     "text": "1"
+    },
+    {
+     "type": "title",
+     "text": "Column-Aware Reading Order Recovery for Scientific PDFs"
+    },
+    {
+     "type": "meta",
+     "text": "Received: 2 March 2026"
+    },
+    {
+     "type": "meta",
+     "text": "Accepted: 9 March 2026"
+    },
+    {
+     "type": "meta",
+     "text": "Alice Brown & Bob Chen"
+    },
+    {
+     "type": "meta",
+     "text": "Dept. of Layout Science"
+    },
+    {
+     "type": "heading",
+     "text": "Abstract"
+    },
+    {
+     "type": "paragraph",
+     "text": "Two-column papers break naive extractors because the text layer stores reading order by drawing position, not by column. We recover order with a gutter model and band splitting."
+    },
+    {
+     "type": "heading",
+     "text": "1 Introduction"
+    },
+    {
+     "type": "paragraph",
+     "text": "Order errors survive into every downstream task: translation, retrieval and question answering all inherit the splice. A passage assembled from two columns reads fluently enough to escape review, which is why order must be checked against the page image rather than the extracted string."
+    },
+    {
+     "type": "caption",
+     "text": "Fig. 1. Gutter detection on a synthetic two-column page."
+    },
+    {
+     "type": "caption",
+     "text": "Table 1. Parser settings and measured order accuracy."
+    },
+    {
+     "type": "table",
+     "cells": [
+      [
+       "Setting",
+       "Gutter",
+       "Accuracy"
+      ],
+      [
+       "two-column",
+       "auto",
+       "0.94"
+      ],
+      [
+       "single-column",
+       "off",
+       "0.99"
+      ]
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "That check needs a model of the page, not a heuristic over the string. We model each page as text lines with geometry, find the vertical corridor that no narrow line crosses, and read each column top to bottom inside the bands set by full-width elements."
+    },
+    {
+     "type": "formula",
+     "text": "P (x) = α x + β",
+     "number": "1"
+    },
+    {
+     "type": "heading",
+     "text": "2 Method"
+    },
+    {
+     "type": "paragraph",
+     "text": "We treat a page as a set of lines with geometry and detect the corridor from the lines themselves. Full-width elements split the page into bands, and each band is read column by column, top to bottom."
+    },
+    {
+     "type": "heading",
+     "text": "References"
+    },
+    {
+     "type": "reference",
+     "text": "[1] Brown A. Reading order recovery. J Layout 2026;12:1-9."
+    },
+    {
+     "type": "reference",
+     "text": "[2] Chen B. Table structure parsing. J Layout 2025;11:20-31."
+    },
+    {
+     "type": "furniture",
+     "text": "Journal of Layout-Aware Parsing 12 (2026) 1-9"
+    },
+    {
+     "type": "furniture",
+     "text": "2"
+    },
+    {
+     "type": "paragraph",
+     "text": "Across a column break a paragraph continues in the next column, and merging the halves by vertical position would reverse them. Keeping separate blocks with a continuation link preserves both order and boundary, so a reader can rejoin them deliberately instead of inheriting a splice."
+    },
+    {
+     "type": "paragraph",
+     "text": "Cross-page continuation is detected from the first line of the next page when it starts in lower case and the previous block has no stop. The same rule applies to tables: a continuation is linked only when column widths agree, since a column count alone is too weak to justify it."
+    },
+    {
+     "type": "formula",
+     "text": "Q = γ · R",
+     "number": "2"
+    }
+   ],
+   "expected_equations": [
+    "1",
+    "2"
+   ],
+   "expected_sections": [
+    "Abstract",
+    "1 Introduction",
+    "2 Method",
+    "References"
+   ],
+   "table": {
+    "cells": [
+     [
+      "Setting",
+      "Gutter",
+      "Accuracy"
+     ],
+     [
+      "two-column",
+      "auto",
+      "0.94"
+     ],
+     [
+      "single-column",
+      "off",
+      "0.99"
+     ]
+    ],
+    "rows": 4,
+    "cols": 3
+   },
+   "furniture_texts": [
+    "Journal of Layout-Aware Parsing 12 (2026) 1-9"
+   ],
+   "columns_per_page": {
+    "0": 2,
+    "1": 2
+   }
+  },
+  {
+   "name": "fx_tables",
+   "pages": 2,
+   "expected_order": [
+    {
+     "type": "heading",
+     "text": "3 Results"
+    },
+    {
+     "type": "caption",
+     "text": "Table 2. Isolation methods with a merged header row."
+    },
+    {
+     "type": "table",
+     "cells": [
+      [
+       "Method",
+       "Type",
+       "Volume",
+       "Time",
+       "Score"
+      ],
+      [
+       "Ultracentrifugation",
+       "Density",
+       "mL",
+       "Hours",
+       "0.71"
+      ],
+      [
+       "Immuno-affinity",
+       "Antibody",
+       "uL",
+       "Minutes",
+       "0.83"
+      ],
+      [
+       "Microfluidics",
+       "Combinatorial",
+       "uL",
+       "Minutes",
+       "0.66"
+      ],
+      [
+       "Field flow",
+       "Diffusion",
+       "mL",
+       "Hours",
+       "0.59"
+      ],
+      [
+       "Size exclusion",
+       "Pore size",
+       "mL",
+       "Minutes",
+       "0.62"
+      ]
+     ]
+    },
+    {
+     "type": "caption",
+     "text": "Table 2 (continued)."
+    },
+    {
+     "type": "table",
+     "cells": [
+      [
+       "Method",
+       "Type",
+       "Volume",
+       "Time",
+       "Score"
+      ],
+      [
+       "Precipitation",
+       "Polymer",
+       "mL",
+       "Hours",
+       "0.55"
+      ],
+      [
+       "Ultrafiltration",
+       "Membrane",
+       "mL",
+       "Minutes",
+       "0.68"
+      ],
+      [
+       "Affinity column",
+       "Ligand",
+       "uL",
+       "Minutes",
+       "0.79"
+      ]
+     ]
+    }
+   ],
+   "expected_equations": [],
+   "expected_sections": [
+    "3 Results"
+   ],
+   "table": {
+    "cells": [
+     [
+      "Method",
+      "Type",
+      "Volume",
+      "Time",
+      "Score"
+     ],
+     [
+      "Ultracentrifugation",
+      "Density",
+      "mL",
+      "Hours",
+      "0.71"
+     ],
+     [
+      "Immuno-affinity",
+      "Antibody",
+      "uL",
+      "Minutes",
+      "0.83"
+     ],
+     [
+      "Microfluidics",
+      "Combinatorial",
+      "uL",
+      "Minutes",
+      "0.66"
+     ],
+     [
+      "Field flow",
+      "Diffusion",
+      "mL",
+      "Hours",
+      "0.59"
+     ],
+     [
+      "Size exclusion",
+      "Pore size",
+      "mL",
+      "Minutes",
+      "0.62"
+     ]
+    ],
+    "rows": 6,
+    "cols": 5,
+    "merged_header": true,
+    "continued_cells": [
+     [
+      "Method",
+      "Type",
+      "Volume",
+      "Time",
+      "Score"
+     ],
+     [
+      "Precipitation",
+      "Polymer",
+      "mL",
+      "Hours",
+      "0.55"
+     ],
+     [
+      "Ultrafiltration",
+      "Membrane",
+      "mL",
+      "Minutes",
+      "0.68"
+     ],
+     [
+      "Affinity column",
+      "Ligand",
+      "uL",
+      "Minutes",
+      "0.79"
+     ]
+    ]
+   },
+   "furniture_texts": []
+  },
+  {
+   "name": "fx_scanned",
+   "pages": 1,
+   "expected_order": [],
+   "expected_equations": [],
+   "expected_sections": [],
+   "table": null,
+   "furniture_texts": [],
+   "expect_no_text_layer": true
+  }
+ ],
+ "fonts_used": {
+  "regular": "Times New Roman Regular",
+  "bold": "Times New Roman Bold",
+  "sans": "Arial Regular"
+ }
+}
